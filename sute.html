@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JF Vidraçaria | Vidros, Espelhos e Serviços Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ========================================
+           VARIÁVEIS E RESET
+        ======================================== */
+        :root {
+            --red: #C62828;
+            --red-dark: #8E0000;
+            --red-light: #FF5F52;
+            --dark: #1a1a1a;
+            --gray: #f5f5f5;
+            --white: #ffffff;
+            --text: #444;
+            --shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--white); }
+        h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ========================================
+           HEADER / NAVBAR
+        ======================================== */
+        .header {
+            position: fixed; top: 0; width: 100%; z-index: 9999;
+            background: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .header-inner {
+            max-width: 1300px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 30px;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--red); letter-spacing: -1px; }
+        .logo span { color: var(--dark); }
+
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-menu a { font-weight: 600; font-size: 0.9rem; transition: 0.3s; text-transform: uppercase; letter-spacing: 0.5px; }
+        .nav-menu a:hover { color: var(--red); }
+
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+
+        .cart-icon { position: relative; cursor: pointer; font-size: 1.3rem; }
+        .cart-badge { position: absolute; top: -8px; right: -10px; background: var(--red); color: white; font-size: 0.65rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        .btn-whatsapp-header {
+            background: #25D366; color: white; padding: 8px 18px; border-radius: 50px;
+            font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; transition: 0.3s;
+        }
+        .btn-whatsapp-header:hover { background: #128C7E; }
+
+        /* Mobile Menu */
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* ========================================
+           HERO BANNER
+        ======================================== */
+        .hero {
+            margin-top: 20px;
+            height: 85vh; min-height: 900px;
+            background: linear-gradient(135deg, rgba(8, 8, 8, 0.5), rgb(0, 0, 0)), url('chatgpt-image-latest-high-fidelity-20251216_b_tire_o_numero_dessa_.png');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: rgb(255, 255, 255);
+            position: relative; overflow: hidden;
+        }
+
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 80px;
+            background: linear-gradient(transparent, var(--white));
+        }
+
+        .hero-content { max-width: 800px; padding: 0 20px; z-index: 1; }
+        .hero-tag { background: rgba(255,255,255,0.2); display: inline-block; padding: 6px 20px; border-radius: 50px; font-size: 0.85rem; margin-bottom: 20px; backdrop-filter: blur(5px); }
+        .hero h1 { font-size: 3.2rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+        .hero p { font-size: 1.15rem; margin-bottom: 35px; opacity: 0.9; }
+
+        .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: var(--white); color: var(--red); padding: 14px 35px; border-radius: 50px; font-weight: 700; transition: 0.3s; font-size: 1rem; }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .btn-secondary { border: 2px solid white; color: white; padding: 14px 35px; border-radius: 50px; font-weight: 700; transition: 0.3s; font-size: 1rem; }
+        .btn-secondary:hover { background: white; color: var(--red); }
+
+        /* ========================================
+           SEÇÕES GENÉRICAS
+        ======================================== */
+        .section { padding: 80px 30px; max-width: 1300px; margin: 0 auto; }
+        .section-gray { background: var(--gray); }
+        .section-dark { background: var(--dark); color: white; }
+        .section-red { background: var(--red); color: white; }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; }
+        .section-header .underline { width: 60px; height: 4px; background: var(--red); margin: 0 auto; border-radius: 2px; }
+        .section-header p { margin-top: 15px; font-size: 1rem; color: #777; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* ========================================
+           SERVIÇOS (ORÇAMENTO)
+        ======================================== */
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;
+        }
+
+        .service-card {
+            background: white; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); transition: 0.4s; position: relative;
+        }
+        .service-card:hover { transform: translateY(-8px); }
+
+        .service-card img { width: 100%; height: 220px; object-fit: cover; }
+
+        .service-badge {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--red); color: white; padding: 5px 14px; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+        }
+
+        .service-body { padding: 20px; text-align: center; }
+        .service-body h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--dark); }
+        .service-body p { font-size: 0.9rem; color: #666; margin-bottom: 18px; }
+
+        .btn-orcamento {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 12px; background: var(--red); color: white;
+            border-radius: 8px; font-weight: 700; transition: 0.3s; font-size: 0.9rem;
+        }
+        .btn-orcamento:hover { background: var(--red-dark); }
+
+        /* ========================================
+           CATÁLOGO DINÂMICO DE PRODUTOS
+        ======================================== */
+        .product-card {
+            background: white; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); transition: 0.3s; display: flex; flex-direction: column;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-card img { width: 100%; height: 220px; object-fit: cover; }
+        .product-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 5px; color: var(--dark); }
+        .product-desc { font-size: 0.85rem; color: #888; margin-bottom: 12px; }
+        .product-price { font-size: 1.5rem; font-weight: 800; color: var(--red); margin-bottom: 15px; }
+
+        .btn-add {
+            width: 100%; padding: 12px; border: none; border-radius: 8px;
+            background: var(--dark); color: white; font-weight: 700; cursor: pointer;
+            transition: 0.3s; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-add:hover { background: var(--red); }
+        .btn-add.added { background: #25D366; }
+
+        /* ========================================
+           FEEDBACKS / DEPOIMENTOS
+        ======================================== */
+        .feedback-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+        .feedback-card {
+            background: white; padding: 30px; border-radius: var(--radius);
+            box-shadow: var(--shadow); position: relative; border-top: 4px solid var(--red);
+        }
+
+        .feedback-stars { color: #FFC107; font-size: 1rem; margin-bottom: 15px; }
+        .feedback-text { font-style: italic; color: #555; margin-bottom: 20px; line-height: 1.7; font-size: 0.95rem; }
+
+        .feedback-author { display: flex; align-items: center; gap: 12px; }
+        .feedback-avatar {
+            width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--red);
+        }
+        .feedback-name { font-weight: 700; color: var(--dark); }
+        .feedback-role { font-size: 0.8rem; color: #999; }
+
+        .quote-icon {
+            position: absolute; top: 20px; right: 20px;
+            font-size: 2rem; color: rgba(198,40,40,0.1);
+        }
+
+        /* ========================================
+           BLOG
+        ======================================== */
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+
+        .blog-card {
+            background: white; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); transition: 0.3s;
+        }
+        .blog-card:hover { transform: translateY(-5px); }
+        .blog-card img { width: 100%; height: 200px; object-fit: cover; }
+        .blog-body { padding: 20px; }
+        .blog-tag { display: inline-block; background: var(--red); color: white; padding: 3px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; }
+        .blog-title { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+        .blog-excerpt { font-size: 0.9rem; color: #777; margin-bottom: 15px; line-height: 1.6; }
+        .blog-link { color: var(--red); font-weight: 700; font-size: 0.9rem; transition: 0.3s; }
+        .blog-link:hover { color: var(--red-dark); }
+
+        /* ========================================
+           CTA FINAL
+        ======================================== */
+        .cta-final {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: white; text-align: center; padding: 70px 20px;
+        }
+        .cta-final h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .cta-final p { margin-bottom: 30px; font-size: 1.1rem; opacity: 0.9; }
+        .btn-cta-final {
+            background: white; color: var(--red); padding: 15px 40px; border-radius: 50px;
+            font-weight: 800; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s;
+        }
+        .btn-cta-final:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            background: var(--dark); color: #aaa; padding: 50px 30px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1300px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;
+        }
+
+        .footer h4 { color: white; margin-bottom: 15px; font-size: 1rem; }
+        .footer p, .footer a { font-size: 0.9rem; color: #999; }
+        .footer a:hover { color: var(--red); }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #333; font-size: 0.8rem; }
+
+        .social-links { display: flex; gap: 15px; margin-top: 10px; }
+        .social-links a { width: 40px; height: 40px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s; }
+        .social-links a:hover { background: var(--red); }
+
+        /* ========================================
+           CARRINHO MODAL
+        ======================================== */
+        .cart-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 10000;
+            display: none; justify-content: flex-end;
+        }
+
+        .cart-panel {
+            width: 420px; max-width: 95%; height: 100%; background: white;
+            display: flex; flex-direction: column; animation: slideCart 0.35s ease;
+        }
+
+        @keyframes slideCart { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        .cart-panel-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px; border-bottom: 1px solid #eee;
+        }
+        .cart-panel-header h3 { font-size: 1.1rem; }
+        .close-cart { font-size: 1.8rem; cursor: pointer; color: #999; }
+
+        .cart-panel-items { flex: 1; overflow-y: auto; padding: 15px; }
+
+        .cart-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 0; border-bottom: 1px solid #f0f0f0;
+        }
+        .cart-item-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-weight: 600; font-size: 0.9rem; }
+        .cart-item-price { color: var(--red); font-weight: 700; }
+        .cart-item-remove { color: #ccc; cursor: pointer; font-size: 1.1rem; transition: 0.3s; }
+        .cart-item-remove:hover { color: var(--red); }
+
+        .cart-panel-footer { padding: 20px; border-top: 1px solid #eee; }
+        .cart-total-row { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 800; margin-bottom: 15px; }
+
+        .btn-checkout {
+            width: 100%; padding: 15px; border: none; border-radius: 8px;
+            background: #25D366; color: white; font-size: 1rem; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s;
+        }
+        .btn-checkout:hover { background: #128C7E; }
+
+        /* ========================================
+           WHATSAPP FLUTUANTE
+        ======================================== */
+        .whatsapp-float {
+            position: fixed; bottom: 25px; right: 25px; z-index: 9998;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: #25D366; color: white; font-size: 28px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.5);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ========================================
+           RESPONSIVO
+        ======================================== */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hamburger { display: block; }
+            .btn-whatsapp-header { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .hero { height: 70vh; }
+            .section { padding: 50px 15px; }
+            .section-header h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">JF <span>VIDRAÇARIA</span></div>
+            <nav class="nav-menu">
+                <a href="#servicos">Serviços</a>
+                <a href="#catalogo">Produtos</a>
+                <a href="#feedbacks">Avaliações</a>
+                <a href="#blog">Blog</a>
+            </nav>
+            <div class="nav-right">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </div>
+                <a href="https://wa.me/5511984363945" class="btn-whatsapp-header" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Fale Conosco
+                </a>
+                <div class="hamburger" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag"><i class="fas fa-shield-alt"></i> Qualidade e Segurança Garantida</div>
+            <h1>Vidros Sob Medida<br>Para Sua Casa</h1>
+            <p>Especialistas em Box de Banheiro, Sacadas, Espelhos e Portas de Vidro. Mais de 500 projetos entregues com excelência.</p>
+            <div class="hero-btns">
+                <a href="#servicos" class="btn-primary"><i class="fas fa-tools"></i> Ver Serviços</a>
+                <a href="#catalogo" class="btn-secondary"><i class="fas fa-store"></i> Comprar Produtos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVIÇOS ========== -->
+    <section id="servicos">
+        <div class="section">
+            <div class="section-header">
+                <h2>Nossos Serviços</h2>
+                <div class="underline"></div>
+                <p>Cada projeto é feito sob medida. Clique e solicite seu orçamento direto no WhatsApp.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- BOX BANHEIRO -->
+                <div class="service-card">
+                    <span class="service-badge">Mais Vendido</span>
+                    <img src="eu.jpeg" alt="Box de Banheiro">
+                    <div class="service-body">
+                        <h3>Box de Banheiro</h3>
+                        <p>Vidro temperado 8mm e 10mm. Modelos frontal, de canto e elegance. Roldanas silenciosas.</p>
+                        <a href="#" onclick="sendServiceQuote('Box de Banheiro'); return false;" class="btn-orcamento">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SACADA -->
+                <div class="service-card">
+                    <span class="service-badge">Destaque</span>
+                    <img src="imagem.jpg" alt="Sacada de Vidro">
+                    <div class="service-body">
+                        <h3>Sacada de Vidro</h3>
+                        <p>Fechamento de varandas com sistema retrátil. Proteção contra chuva e vento com visual elegante.</p>
+                        <a href="#" onclick="sendServiceQuote('Sacada de Vidro'); return false;" class="btn-orcamento">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ESPELHO -->
+                <div class="service-card">
+                    <span class="service-badge">Tendencia</span>
+                    <img src="images 21.jfif" alt="Espelhos de Vidro">
+                    <div class="service-body">
+                        <h3>Espelhos de Vidro</h3>
+                        <p>Espelhos bisotados, lapidados e sob medida. Para banheiros, salas, academias e closets.</p>
+                        <a href="#" onclick="sendServiceQuote('Espelho de Vidro'); return false;" class="btn-orcamento">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PORTA -->
+                <div class="service-card">
+                    <span class="service-badge">Novidade</span>
+                    <img src="porta_de_vudro.jpeg" alt="Porta de Vidro">
+                    <div class="service-body">
+                        <h3>Portas de Vidro</h3>
+                        <p>Portas de correr, pivotante e de abrir. Vidro temperado com ferragens de aço inox.</p>
+                        <a href="#" onclick="sendServiceQuote('Porta de Vidro'); return false;" class="btn-orcamento">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CATÁLOGO DINÂMICO ========== -->
+    <section id="catalogo" class="section-gray">
+        <div class="section">
+            <div class="section-header">
+                <h2>Loja de Produtos</h2>
+                <div class="underline"></div>
+                <p>Produtos à pronta entrega. Adicione ao carrinho e finalize pelo WhatsApp.</p>
+            </div>
+            <div class="services-grid" id="productGrid">
+                <!-- PRODUTOS VIA JAVASCRIPT -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEEDBACKS ========== -->
+    <section id="feedbacks">
+        <div class="section">
+            <div class="section-header">
+                <h2>O Que Nossos Clientes Dizem</h2>
+                <div class="underline"></div>
+                <p>Mais de 1000 clientes atendidos com nota máxima de satisfação.</p>
+            </div>
+
+            <div class="feedback-grid">
+                <!-- Feedback 1 -->
+                <div class="feedback-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="feedback-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="feedback-text">"Instalaram o box do meu banheiro em menos de 2 horas! Trabalho impecável, vidro grosso e bonito. Recomendo demais a JF Vidraçaria!"</p>
+                    <div class="feedback-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="feedback-avatar" alt="Cliente">
+                        <div>
+                            <div class="feedback-name">Ana Paula Silva</div>
+                            <div class="feedback-role">Moradora - Zona Sul</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback 2 -->
+                <div class="feedback-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="feedback-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="feedback-text">"Fecharam toda a sacada do meu apartamento. Ficou lindo! Preço justo, equipe educada e pontual. Melhor vidraçaria da região."</p>
+                    <div class="feedback-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="feedback-avatar" alt="Cliente">
+                        <div>
+                            <div class="feedback-name">Carlos Eduardo</div>
+                            <div class="feedback-role">Empresário - Centro</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback 3 -->
+                <div class="feedback-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="feedback-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="feedback-text">"Comprei 3 espelhos pelo site e chegaram perfeitos! Embalagem excelente e entrega rápida. Já indiquei para toda minha família."</p>
+                    <div class="feedback-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="feedback-avatar" alt="Cliente">
+                        <div>
+                            <div class="feedback-name">Mariana Costa</div>
+                            <div class="feedback-role">Arquiteta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback 4 -->
+                <div class="feedback-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="feedback-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="feedback-text">"Troquei toda a porta da frente de casa por uma porta de vidro temperado. O acabamento é perfeito, parece de revista! Nota 10."</p>
+                    <div class="feedback-author">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" class="feedback-avatar" alt="Cliente">
+                        <div>
+                            <div class="feedback-name">Roberto Almeida</div>
+                            <div class="feedback-role">Engenheiro Civil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BLOG ========== -->
+    <section id="blog" class="section-gray">
+        <div class="section">
+            <div class="section-header">
+                <h2>Blog JF Vidraçaria</h2>
+                <div class="underline"></div>
+                <p>Dicas, tendências e tudo sobre vidros para sua casa ou empresa.</p>
+            </div>
+
+            <div class="blog-grid">
+                <!-- Post 1 -->
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1584622050111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Blog">
+                    <div class="blog-body">
+                        <span class="blog-tag">Dicas</span>
+                        <h3 class="blog-title">Como Escolher o Box Ideal Para Seu Banheiro</h3>
+                        <p class="blog-excerpt">Saiba as diferenças entre vidro temperado 6mm, 8mm e 10mm. Qual modelo combina mais com seu banheiro? Confira!</p>
+                        <a href="#" class="blog-link">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=600&q=80" alt="Blog">
+                    <div class="blog-body">
+                        <span class="blog-tag">Tendências</span>
+                        <h3 class="blog-title">Sacadas de Vidro: A Tendência Que Valoriza Seu Imóvel</h3>
+                        <p class="blog-excerpt">Descubra como o fechamento de sacada pode valorizar seu apartamento em até 15% e trazer mais conforto.</p>
+                        <a href="#" class="blog-link">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1618220252344-836e3e94f440?auto=format&fit=crop&w=600&q=80" alt="Blog">
+                    <div class="blog-body">
+                        <span class="blog-tag">Decoração</span>
+                        <h3 class="blog-title">Espelhos Decorativos: 7 Ideias Para Ampliar Ambientes</h3>
+                        <p class="blog-excerpt">Espelhos não servem apenas para se olhar. Veja como usá-los para deixar qualquer cômodo maior e mais bonito.</p>
+                        <a href="#" class="blog-link">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA FINAL ========== -->
+    <section class="cta-final">
+        <h2>Pronto Para Transformar Seu Ambiente?</h2>
+        <p>Solicite um orçamento sem compromisso. Atendemos toda a região!</p>
+        <a href="https://wa.me/5511984363945" class="btn-cta-final" target="_blank">
+            <i class="fab fa-whatsapp"></i> FALAR COM ESPECIALISTA
+        </a>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="margin-bottom: 15px;">JF <span>VIDRAÇARIA</span></div>
+                <p>Soluções completas em vidros temperados, espelhos e acessórios. Qualidade que você pode confiar.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Links Rápidos</h4>
+                <p><a href="#servicos">→ Serviços</a></p><br>
+                <p><a href="#catalogo">→ Produtos</a></p><br>
+                <p><a href="#feedbacks">→ Avaliações</a></p><br>
+                <p><a href="#blog">→ Blog</a></p>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone"></i> (11) 98436-3945</p><br>
+                <p><i class="fas fa-envelope"></i> contato@jfvidracaria.com.br</p><br>
+                
+            </div>
+            <div>
+                <h4>Horário</h4>
+                <p>Segunda a Sexta: 08h - 18h</p><br>
+                <p>Sábado: 08h - 12h</p><br>
+                <p>Domingo: Fechado</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 JF Vidraçaria. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ========== CARRINHO MODAL ========== -->
+    <div class="cart-overlay" id="cartModal">
+        <div class="cart-panel">
+            <div class="cart-panel-header">
+                <h3><i class="fas fa-shopping-bag"></i> Carrinho</h3>
+                <span class="close-cart" onclick="toggleCart()">&times;</span>
+            </div>
+            <div class="cart-panel-items" id="cartItems">
+                <p style="text-align:center; color:#999; margin-top:30px;">Seu carrinho está vazio</p>
+            </div>
+            <div class="cart-panel-footer">
+                <div class="cart-total-row">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">
+                    <i class="fab fa-whatsapp"></i> FINALIZAR PEDIDO
+                </button>
+                <p style="text-align:center; font-size:0.75rem; color:#999; margin-top:10px;">Você será redirecionado ao WhatsApp</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== WHATSAPP FLUTUANTE ========== -->
+    <a href="https://wa.me/5511984363945" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+        // ============================================
+        // CONFIGURAÇÃO PRINCIPAL
+        // ============================================
+        const WHATSAPP = "551198436-3945"; // <<< SEU NÚMERO AQUI
+
+        // ============================================
+        // CATÁLOGO DINÂMICO DE PRODUTOS
+        // EDITE, ADICIONE OU REMOVA PRODUTOS AQUI
+        // ============================================
+        const CATALOG = [
+            {
+                id: 1,
+                name: "Kit Prateleira de Vidro 60x15cm",
+                desc: "Kit com 3 unidades. Vidro incolor 6mm lapidado + suportes fenda.",
+                price: 89.90,
+                img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Espelho Adnet Redondo 60cm",
+                desc: "Espelho decorativo com alça de couro sintético. Cor: Caramelo ou Preto.",
+                price: 199.90,
+                img: "https://images.unsplash.com/photo-1618220252344-836e3e94f440?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Tampo de Mesa 120x80cm",
+                desc: "Vidro temperado 10mm incolor. Cantos arredondados. Sob medida.",
+                price: 350.00,
+                img: "https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Espelho Bisotado 100x80cm",
+                desc: "Acabamento bisotê premium. Ideal para banheiros e salas.",
+                price: 289.00,
+                img: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Kit Acessórios Banheiro 5 Peças",
+                desc: "Saboneteira, porta toalha, cabide e mais. Vidro e alumínio.",
+                price: 129.90,
+                img: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Mola Hidráulica Para Porta",
+                desc: "Mola aérea para portas de vidro ou madeira até 60kg.",
+                price: 159.00,
+                img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // ╔══════════════════════════════════════════╗
+            // ║  PARA ADICIONAR NOVO PRODUTO:            ║
+            // ║  Copie o bloco abaixo, cole aqui e edite ║
+            // ╚══════════════════════════════════════════╝
+            //
+            // {
+            //     id: 7,                          // número único
+            //     name: "Nome do Produto",         // nome
+            //     desc: "Descrição do produto.",    // descrição curta
+            //     price: 100.00,                   // preço (use ponto, não vírgula)
+            //     img: "https://link-da-foto.jpg"  // link da imagem
+            // },
+        ];
+
+        // ============================================
+        // SISTEMA DO SITE (NÃO PRECISA MEXER AQUI)
+        // ============================================
+        let cart = [];
+
+        // Renderizar Catálogo
+        function renderCatalog() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            CATALOG.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.img}" alt="${product.name}">
+                    <div class="product-body">
+                        <div>
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-desc">${product.desc}</p>
+                        </div>
+                        <div>
+                            <div class="product-price">R$ ${product.price.toFixed(2).replace('.', ',')}</div>
+                            <button class="btn-add" id="btn-${product.id}" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus"></i> ADICIONAR AO CARRINHO
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Adicionar ao Carrinho
+        function addToCart(id) {
+            const product = CATALOG.find(p => p.id === id);
+            cart.push({...product});
+            updateCart();
+
+            // Feedback Visual
+            const btn = document.getElementById(`btn-${id}`);
+            btn.classList.add('added');
+            btn.innerHTML = '<i class="fas fa-check"></i> ADICIONADO!';
+            setTimeout(() => {
+                btn.classList.remove('added');
+                btn.innerHTML = '<i class="fas fa-cart-plus"></i> ADICIONAR AO CARRINHO';
+            }, 1500);
+        }
+
+        // Remover do Carrinho
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Atualizar Carrinho
+        function updateCart() {
+            const container = document.getElementById('cartItems');
+            const countEl = document.getElementById('cartCount');
+            const totalEl = document.getElementById('cartTotal');
+
+            countEl.innerText = cart.length;
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#999; margin-top:30px;">Seu carrinho está vazio</p>';
+                totalEl.innerText = 'R$ 0,00';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach((item, i) => {
+                total += item.price;
+                const el = document.createElement('div');
+                el.className = 'cart-item';
+                el.innerHTML = `
+                    <img src="${item.img}" class="cart-item-img" alt="">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <i class="fas fa-trash cart-item-remove" onclick="removeFromCart(${i})"></i>
+                `;
+                container.appendChild(el);
+            });
+
+            totalEl.innerText = 'R$ ' + total.toFixed(2).replace('.', ',');
+        }
+
+        // Abrir/Fechar Carrinho
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Fechar ao clicar fora
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) toggleCart();
+        });
+
+        // Checkout WhatsApp (Produtos)
+        function checkout() {
+            if (cart.length === 0) { alert("Adicione itens ao carrinho!"); return; }
+
+            let msg = `*PEDIDO - JF VIDRAÇARIA*\n\n`;
+            let total = 0;
+
+            cart.forEach(item => {
+                msg += `📦 ${item.name}\n   R$ ${item.price.toFixed(2).replace('.', ',')}\n\n`;
+                total += item.price;
+            });
+
+            msg += `━━━━━━━━━━━━━━━\n`;
+            msg += `*TOTAL: R$ ${total.toFixed(2).replace('.', ',')}*\n\n`;
+            msg += `Gostaria de finalizar este pedido. Como prosseguimos?`;
+
+            window.open(`https://wa.me/5511984363945?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Orçamento de Serviço (WhatsApp)
+        function sendServiceQuote(service) {
+            const msg = `Olá *JF Vidraçaria*! 👋\n\nTenho interesse no serviço de *${service}*.\n\nPoderia me passar um orçamento?\n\nObrigado!`;
+            window.open(`https://wa.me/5511984363945?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', renderCatalog);
+    </script>
+</body>
+</html>
